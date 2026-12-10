@@ -2,7 +2,7 @@
 
 ## Estructura
 
-Repositorio de un solo paquete, `@meekojs/prettier` (plugin de Prettier para `.meeko`), publicado desde `meekojs/prettier`. No hay workspace de pnpm. Es un envoltorio fino: `src/index.ts` reexporta `@meekojs/meeko/prettier`, donde vive el formateador. Los cambios de formato se hacen en el núcleo (repo `meekojs/meeko`), no aquí.
+Repositorio de un solo paquete, `@meekojs/prettier-plugin` (plugin de Prettier para `.meeko`), publicado desde `meekojs/prettier-plugin`. No hay workspace de pnpm. Es un envoltorio fino: `src/index.ts` reexporta `@meekojs/meeko/prettier`, donde vive el formateador. Los cambios de formato se hacen en el núcleo (repo `meekojs/meeko`), no aquí.
 
 - `src/`: el punto de entrada. `dist/` lo genera tsdown y no se edita.
 - `tests/`: pruebas `node:test` sobre `dist/`; `tests/fixtures/prettier/` guarda los componentes de referencia (original y `.formatted.meeko`).

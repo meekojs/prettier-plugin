@@ -14,7 +14,7 @@ export default defineEslint(
 		ignores: ['dist/**', 'node_modules/**', '.claude/**', 'tests/fixtures/**'],
 	},
 	{
-		name: 'meeko-prettier/node',
+		name: 'meeko-prettier-plugin/node',
 		files: ['**/*.{js,mjs,ts}'],
 		languageOptions: { globals: globals.node },
 	},

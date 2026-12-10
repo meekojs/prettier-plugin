@@ -1,5 +1,5 @@
 /**
- * Plugin de Prettier para componentes `.meeko`: `plugins: ["@meekojs/prettier"]`.
+ * Plugin de Prettier para componentes `.meeko`: `plugins: ["@meekojs/prettier-plugin"]`.
  * Reexporta el formateador de `@meekojs/meeko/prettier`, su única fuente, para que la CLI, la CI y
  * el editor den siempre el mismo resultado.
  */

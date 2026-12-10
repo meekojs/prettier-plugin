@@ -2,10 +2,9 @@
 
 ## Sin publicar
 
-- `@meekojs/prettier` sustituye a `@meekojs/prettier-plugin`: el paquete cambia de nombre (versión 1.16.0) y vive en su propio repositorio, `meekojs/prettier`, fuera del monorepo de Meeko.
+- El paquete vive en su propio repositorio, `meekojs/prettier-plugin`, fuera del monorepo de Meeko. El nombre no cambia.
 - Ya no incluye una copia del formateador: reexporta `@meekojs/meeko/prettier`, su única fuente, así que la CLI, la CI y el editor siguen dando el mismo resultado. Sin cambios de salida ni de API. Requiere `@meekojs/meeko` 1.16 o posterior.
 - Deja de depender de `postcss`, `postcss-selector-parser` y `@typescript/typescript6`, que sólo usaba la copia.
-- **Migración:** cambia `@meekojs/prettier-plugin` por `@meekojs/prettier` en `package.json` y en `plugins` de la configuración de Prettier.
 
 ## 1.15.0 — 2026-12-04
 

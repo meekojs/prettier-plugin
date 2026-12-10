@@ -1,4 +1,4 @@
-# @meekojs/prettier
+# @meekojs/prettier-plugin
 
 Plugin de Prettier para las secciones TypeScript, plantilla y CSS de los componentes `.meeko`. Formatea con el mismo resultado en la CLI, el editor y la CI, y puede ordenar las clases.
 
@@ -9,7 +9,7 @@ Plugin de Prettier para las secciones TypeScript, plantilla y CSS de los compone
 Necesitas Prettier 3 y `@meekojs/meeko` 1.16 o posterior. Este paquete reexporta el formateador de `@meekojs/meeko/prettier`.
 
 ```sh
-pnpm add -D prettier @meekojs/prettier
+pnpm add -D prettier @meekojs/prettier-plugin
 ```
 
 ## Ejemplo mínimo
@@ -17,7 +17,7 @@ pnpm add -D prettier @meekojs/prettier
 ```js
 // prettier.config.mjs
 export default {
-	plugins: ['@meekojs/prettier'],
+	plugins: ['@meekojs/prettier-plugin'],
 	meekoIndentSections: true,
 }
 ```

@@ -1,5 +1,5 @@
 {
-	"name": "@meekojs/prettier",
+	"name": "@meekojs/prettier-plugin",
 	"version": "1.16.0",
 	"description": "Prettier formatting for Meeko components.",
 	"keywords": [
@@ -9,11 +9,11 @@
 	],
 	"homepage": "https://meekojs.com/docs/tooling",
 	"bugs": {
-		"url": "https://github.com/meekojs/prettier/issues"
+		"url": "https://github.com/meekojs/prettier-plugin/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/meekojs/prettier.git"
+		"url": "git+https://github.com/meekojs/prettier-plugin.git"
 	},
 	"license": "MIT",
 	"sideEffects": true,
