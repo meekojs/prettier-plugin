@@ -6,7 +6,7 @@ Plugin de Prettier para las secciones TypeScript, plantilla y CSS de los compone
 
 ## Instalación
 
-Necesitas Prettier 3 y `@meekojs/meeko` 1.16 o posterior. Este paquete reexporta el formateador de `@meekojs/meeko/prettier`.
+Necesitas Prettier 3 y `@meekojs/meeko` 1.17 o posterior. Este paquete reexporta el formateador de `@meekojs/meeko/prettier`.
 
 ```sh
 pnpm add -D prettier @meekojs/prettier-plugin
