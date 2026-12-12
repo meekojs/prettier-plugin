@@ -1,6 +1,6 @@
 # Cambios de Prettier para Meeko
 
-## Sin publicar
+## 1.17.0 — 2026-12-11
 
 - El paquete vive en su propio repositorio, `meekojs/prettier-plugin`, fuera del monorepo de Meeko. El nombre no cambia.
 - Ya no incluye una copia del formateador: reexporta `@meekojs/meeko/prettier`, su única fuente, así que la CLI, la CI y el editor siguen dando el mismo resultado. Sin cambios de salida ni de API. Requiere `@meekojs/meeko` 1.17 o posterior.
