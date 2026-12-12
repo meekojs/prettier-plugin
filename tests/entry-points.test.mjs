@@ -39,8 +39,6 @@ const b = cn("b-b a-a");
 </style>
 `
 
-const classFunctions = ['tv', 'cn']
-
 /** The three ways to reach the same options, and that the result is stable in each of them. */
 async function assertSameEverywhere(source, options) {
 	const cli = await format(source, { ...options, plugins: [plugin] })
@@ -52,15 +50,9 @@ async function assertSameEverywhere(source, options) {
 	return cli
 }
 
-for (const [mode, expected] of [
-	['alphabetical', /<Card class="a-a b-b" \/>/],
-	['off', /<Card class="b-b {2}a-a b-b" \/>/],
-]) {
-	test(`the core and the plugin give the same result with meekoSortClasses "${mode}"`, async () => {
-		const cli = await assertSameEverywhere(component, { filepath: 'Component.meeko', meekoClassFunctions: classFunctions, meekoSortClasses: mode })
-		assert.match(cli, expected)
-	})
-}
+test('the core and the plugin give the same result for a whole component', async () => {
+	await assertSameEverywhere(component, { filepath: 'Component.meeko' })
+})
 
 test('the core and the plugin agree on a < inside an interpolation', async () => {
 	for (const source of ['<template><p>{a < b}</p></template>\n', `<template><p>{'<b>'}</p></template>\n`, '<template><p>{a<b ? 1 : 2} text</p></template>\n', '<template><section><p>{list.length < 3 && "few"}</p></section></template>\n']) {
@@ -83,13 +75,6 @@ test('the core and the plugin keep the same whitespace with every htmlWhitespace
 	}
 })
 
-test('the core and the plugin both reject the removed meekoSortClasses "tailwind", in every plugin order', async () => {
-	const options = { filepath: 'Component.meeko', meekoClassFunctions: classFunctions, meekoSortClasses: 'tailwind' }
-	for (const plugins of [[plugin], [corePlugin], [plugin, corePlugin], [corePlugin, plugin]]) {
-		await assert.rejects(format(component, { ...options, plugins }), /Invalid \S*meekoSortClasses\S* value/)
-	}
-})
-
 test('this package reexports the formatter of the core as it is', () => {
 	for (const key of ['default', 'languages', 'options', 'parsers', 'printers']) {
 		const own = key === 'default' ? plugin : pluginModule[key]
@@ -99,6 +84,6 @@ test('this package reexports the formatter of the core as it is', () => {
 })
 
 test('loaded by its path, the plugin gives the same result as the object', async () => {
-	const options = { filepath: 'Component.meeko', meekoClassFunctions: classFunctions, meekoSortClasses: 'alphabetical' }
+	const options = { filepath: 'Component.meeko' }
 	assert.equal(await format(component, { ...options, plugins: [pluginFile] }), await format(component, { ...options, plugins: [plugin] }))
 })
