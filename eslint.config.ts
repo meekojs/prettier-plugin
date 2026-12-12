@@ -11,7 +11,7 @@ export default defineEslint(
 			'no-control-regex': 'off',
 			'prefer-const': ['error', { ignoreReadBeforeAssign: true }],
 		},
-		ignores: ['dist/**', 'node_modules/**', '.claude/**', 'tests/fixtures/**'],
+		ignores: ['dist/**', 'node_modules/**', '.claude/**'],
 	},
 	{
 		name: 'meeko-prettier-plugin/node',

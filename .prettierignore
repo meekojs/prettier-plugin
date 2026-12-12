@@ -3,4 +3,3 @@ dist/
 .meeko/
 .claude/
 pnpm-lock.yaml
-tests/fixtures/
