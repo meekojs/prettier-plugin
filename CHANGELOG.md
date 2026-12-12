@@ -1,5 +1,11 @@
 # Cambios de Prettier para Meeko
 
+## 1.18.0 — 2026-12-12
+
+- Añade `definePrettier(options?)`, la configuración recomendada de Prettier para Meeko: carga el plugin, activa `meekoIndentSections`, `meekoPreserveArrayBreaks` y `singleAttributePerLine`, añade los `plugins` recibidos y deja sobrescribir cualquier opción. También exporta el tipo `DefinePrettierOptions`.
+- Admite Meeko 2: `@meekojs/meeko` pasa a `>=1.17 <3`. Con Meeko 1.x no cambia nada.
+- Con Meeko 2 desaparecen `meekoSortClasses` y `meekoClassFunctions`, que retira el formateador del núcleo. **Migración:** quita las dos opciones, instala `prettier-plugin-tailwindcss`, añádelo a `plugins` con `tailwindStylesheet: './app/styles/main.css'` y pasa los nombres de `meekoClassFunctions` a `tailwindFunctions`. Véase el README.
+
 ## 1.17.0 — 2026-12-11
 
 - El paquete vive en su propio repositorio, `meekojs/prettier-plugin`, fuera del monorepo de Meeko. El nombre no cambia.
