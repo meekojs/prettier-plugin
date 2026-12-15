@@ -5,3 +5,5 @@
  */
 export { default, languages, options, parsers, printers } from '@meekojs/meeko/prettier'
 export type { MeekoPrettierOptions } from '@meekojs/meeko/prettier'
+export { definePrettier } from './define-prettier'
+export type { DefinePrettierOptions } from './define-prettier'

@@ -14,6 +14,17 @@ pnpm add -D prettier @meekojs/prettier-plugin
 
 ## Ejemplo mínimo
 
+`definePrettier` aplica la configuración recomendada: carga el plugin, activa `meekoIndentSections`, `meekoPreserveArrayBreaks` y `singleAttributePerLine`, y añade los `plugins` que le pases. Cualquier opción que recibe sobrescribe la recomendada.
+
+```ts
+// prettier.config.ts
+import { definePrettier } from '@meekojs/prettier-plugin'
+
+export default definePrettier({ semi: false })
+```
+
+Sin `definePrettier`, la configuración equivalente es:
+
 ```js
 // prettier.config.mjs
 export default {
@@ -50,5 +61,7 @@ export default {
 	tailwindFunctions: ['tv', 'cn'],
 }
 ```
+
+Con `definePrettier`: `definePrettier({ plugins: ['prettier-plugin-tailwindcss'], tailwindStylesheet: './app/styles/main.css', tailwindFunctions: ['tv', 'cn'] })`.
 
 Las opciones `meekoSortClasses` y `meekoClassFunctions` sólo existen con Meeko 1.x. Con Meeko 2, Prettier avisa de que no las conoce y las ignora.
