@@ -28,4 +28,4 @@ Una prueba por comportamiento, por la API pública (`dist/index.js`). Añade una
 
 ## Commits y publicación
 
-Conventional Commits en español e imperativo (`fix(prettier): corrige el orden de clases`). Un commit por tarea. Cada tarea termina en una PR lista para fusionar, sin conflictos con `main` y con los checks en verde: sube la rama y abre la PR sin pedir permiso. No fusiones ni crees etiquetas de publicación sin autorización de Diego. Se publica con una etiqueta `v*` que coincide con la versión de `package.json` (`publish.yml`, con provenance).
+Conventional Commits en español e imperativo (`fix(prettier): corrige el orden de clases`). Un commit por tarea. Cada tarea termina con su PR fusionada en `main`: sube la rama, abre la PR sin pedir permiso y fusiónala tú con un merge cuando no tenga conflictos y todos los checks estén en verde sobre su último commit. Deja abierta la que sea de otra persona o Diego haya pedido revisar. No crees etiquetas de publicación sin autorización de Diego. Se publica con una etiqueta `v*` que coincide con la versión de `package.json` (`publish.yml`, con provenance).
