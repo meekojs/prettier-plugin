@@ -1,5 +1,6 @@
 import { compile } from '@meekojs/meeko/compiler'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { format } from 'prettier'
 
@@ -15,6 +16,10 @@ const defaults = {
 	semi: false,
 	endOfLine: 'auto',
 }
+
+const core = JSON.parse(readFileSync(new URL('../node_modules/@meekojs/meeko/package.json', import.meta.url), 'utf8'))
+/** Desde Meeko 2, la función con cuerpo de `on:*` va pegada a la comilla. */
+const expectedCallback = core.version.startsWith('1.') ? 'on:click="\n\t\t\t(event) => {\n\t\t\t\tevent.preventDefault()' : 'on:click="(event) => {\n\t\t\tevent.preventDefault()'
 
 /** Comprueba el plugin y tres guardados, incluidos LF y CRLF. */
 async function stable(source, options = {}) {
@@ -44,7 +49,7 @@ value: count.value
 })}</button>
 </template>`.replaceAll('\n', newline)
 			const result = await stable(source, { printWidth })
-			assert.ok(result.includes('on:click="\n\t\t\t(event) => {\n\t\t\t\tevent.preventDefault()'))
+			assert.ok(result.includes(expectedCallback))
 			assert.ok(result.includes('bind:class="{\n\t\t\tactive: ready,\n\t\t\tdisabled: busy,\n\t\t}"'))
 			assert.ok(result.includes('format({\n\t\t\t\tlabel: name,\n\t\t\t\tvalue: count.value,\n\t\t\t})'))
 		})
