@@ -6,7 +6,7 @@ import { format } from 'prettier'
 import { definePrettier } from '../dist/index.js'
 
 test('definePrettier applies the recommended options and loads the Meeko plugin', () => {
-	assert.deepEqual(definePrettier(), { meekoIndentSections: true, meekoPreserveArrayBreaks: true, singleAttributePerLine: true, plugins: [corePlugin] })
+	assert.deepEqual(definePrettier(), { meekoIndentSections: true, meekoPreserveArrayBreaks: true, plugins: [corePlugin], singleAttributePerLine: true })
 })
 
 test('definePrettier lets the caller override every option', () => {

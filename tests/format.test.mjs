@@ -25,7 +25,7 @@ test('keeps hyphenated snippet names, as cell-<key> of a generic table', async (
 	compile(formatted, 'Component.meeko')
 })
 
-const preserveWhitespace = { filepath: 'Component.meeko', plugins: [plugin], htmlWhitespaceSensitivity: 'css', printWidth: 800, singleAttributePerLine: true }
+const preserveWhitespace = { filepath: 'Component.meeko', htmlWhitespaceSensitivity: 'css', plugins: [plugin], printWidth: 800, singleAttributePerLine: true }
 
 test('the default whitespace mode adds no space where the source has none, because the compiler renders it', async () => {
 	const source = `<template>\n<p>Uno <code>a</code>, dos (<code>b</code>): <strong>c</strong><em>d</em> <a href="/e" class="f">e</a>. {valor}.</p>\n</template>\n`
