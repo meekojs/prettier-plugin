@@ -45,6 +45,8 @@ Los comentarios de bloque quedan junto al elemento o sección que explican; la s
 
 `htmlWhitespaceSensitivity: 'ignore'` permite que Prettier reorganice los espacios y saltos de toda la plantilla, incluidos los bloques `snippet`, con etiquetas completas e indentación normal. Puede cambiar los espacios visibles entre elementos inline. Sin esa opción, Meeko conserva los límites de los nodos de texto y los espacios propios de `snippet`. El contenido literal de `pre` y `textarea` se conserva en ambos casos.
 
+Con `@meekojs/meeko` 2.9 o posterior, `meekoBreakBlockChildren: true` (por defecto, `false`) pone además cada hijo en su propia línea cuando un elemento de bloque sólo contiene elementos, aunque quepan en una. Necesita `htmlWhitespaceSensitivity: 'ignore'`; sin ella no cambia nada.
+
 ## Clases de Tailwind CSS
 
 Con Meeko 2, las clases las ordena `prettier-plugin-tailwindcss`, también en la plantilla de un `.meeko`: el `class` de elementos y componentes y `bind:class`. El orden de `plugins` no importa.
