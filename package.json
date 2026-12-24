@@ -1,6 +1,6 @@
 {
 	"name": "@meekojs/prettier-plugin",
-	"version": "1.18.0",
+	"version": "1.19.0",
 	"description": "Prettier formatting for Meeko components.",
 	"keywords": [
 		"meeko",
