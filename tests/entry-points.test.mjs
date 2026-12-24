@@ -70,7 +70,7 @@ test('the core and the plugin keep the same adjacent inline content with htmlWhi
 test('the core and the plugin keep the same whitespace with every htmlWhitespaceSensitivity', async () => {
 	for (const htmlWhitespaceSensitivity of ['ignore', 'css', 'strict']) {
 		for (const template of ['<ul><li each:of="a" each:as="b">{b}</li></ul>', '<div><button class="a" id="b">x</button><button>y</button></div>', '\n<p>\ntext\n</p>\n', ' <p>Hi<b> you</b></p>', '<span> </span>', ' ']) {
-			await assertSameEverywhere(`<template>${template}</template>\n`, { filepath: 'Component.meeko', htmlWhitespaceSensitivity, singleAttributePerLine: true, meekoIndentSections: true })
+			await assertSameEverywhere(`<template>${template}</template>\n`, { filepath: 'Component.meeko', htmlWhitespaceSensitivity, meekoIndentSections: true, singleAttributePerLine: true })
 		}
 	}
 })

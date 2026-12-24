@@ -7,11 +7,11 @@ import type { MeekoPrettierOptions } from './dist/index.js'
 const meekoPlugin = fileURLToPath(new URL('./dist/index.js', import.meta.url))
 
 const config: Config & MeekoPrettierOptions = {
-	plugins: [meekoPlugin, 'prettier-plugin-packagejson'],
 	endOfLine: 'auto',
 	// 'ignore' would hand the whitespace of a template to Prettier's HTML printer, which adds or drops visible spaces.
 	htmlWhitespaceSensitivity: 'css',
 	meekoIndentSections: true,
+	plugins: [meekoPlugin, 'prettier-plugin-packagejson'],
 	printWidth: 800,
 	semi: false,
 	singleAttributePerLine: true,

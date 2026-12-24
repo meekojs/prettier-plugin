@@ -7,14 +7,14 @@ import { format } from 'prettier'
 import plugin from '../dist/index.js'
 
 const defaults = {
+	endOfLine: 'auto',
 	filepath: 'Component.meeko',
 	htmlWhitespaceSensitivity: 'ignore',
-	singleAttributePerLine: true,
 	meekoIndentSections: true,
-	useTabs: true,
-	singleQuote: true,
 	semi: false,
-	endOfLine: 'auto',
+	singleAttributePerLine: true,
+	singleQuote: true,
+	useTabs: true,
 }
 
 const core = JSON.parse(readFileSync(new URL('../node_modules/@meekojs/meeko/package.json', import.meta.url), 'utf8'))
@@ -117,7 +117,7 @@ test('preserves literal content, ignored subtrees, inline comments and comment b
 	const ignored = '<div   class="raw"><b><!-- Ignorado -->\n\n<i>contenido</i></b></div>'
 	const comment = '<!--\n  Una nota\n\n  con separación interna\n-->'
 	const source = `<template>\n${literal}\n<textarea>  una\n\n  nota  </textarea>\n\n<!-- prettier-ignore -->\n\n${ignored}\n\n${comment}\n\n<form></form>\n<p>Antes <!-- Inline -->\n\n<strong>después</strong></p>\n</template>`
-	const result = await stable(source, { printWidth: 800, htmlWhitespaceSensitivity: 'css' })
+	const result = await stable(source, { htmlWhitespaceSensitivity: 'css', printWidth: 800 })
 	assert.ok(result.includes(literal))
 	assert.ok(result.includes(ignored))
 	assert.match(result, /<textarea>\n? {2}una\n\n {2}nota {2}<\/textarea>/)
