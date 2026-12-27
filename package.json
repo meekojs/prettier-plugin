@@ -33,12 +33,15 @@
 	],
 	"scripts": {
 		"build": "tsdown -c tsdown.config.ts",
-		"check": "tsc -p tsconfig.json --noEmit",
+		"check": "bun check --no-script -p tsconfig.json",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"lint": "eslint .",
-		"prepack": "pnpm run build",
-		"test": "node --test tests/*.test.mjs"
+		"prepack": "bun run build",
+		"test": "bun test --parallel --timeout 240000"
+	},
+	"overrides": {
+		"@typescript-eslint/typescript-estree>minimatch": "^11.0.10"
 	},
 	"devDependencies": {
 		"@meekojs/eslint-plugin": "^2.0.0",
@@ -57,7 +60,7 @@
 		"@meekojs/meeko": ">=1.17 <3",
 		"prettier": "^3.9.10"
 	},
-	"packageManager": "pnpm@12.14.0",
+	"packageManager": "bun@1.5.0",
 	"engines": {
 		"node": ">=24"
 	},

@@ -2,4 +2,3 @@ node_modules/
 dist/
 .meeko/
 .claude/
-pnpm-lock.yaml
