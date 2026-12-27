@@ -1,6 +1,5 @@
 .claude/worktrees/
 .meeko/
-.pnpm-store/
 .env
 *.tsbuildinfo
 dist/
